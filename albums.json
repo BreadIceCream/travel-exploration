@@ -1,0 +1,34 @@
+{
+  "photoRoot": "D:/Bread/Photos/2611旅行",
+  "albums": [
+    {
+      "title": "青甘环线",
+      "date": "2026.11.01–09",
+      "cloth": "#485345",
+      "photos": [
+        { "file": "青甘大环线/抖音精选/DSC_1554.JPG", "caption": "青海 · 盐岸", "print": true },
+        { "file": "青甘大环线/抖音精选/DSC_1462.JPG", "caption": "德令哈 · 山谷牧场", "print": true },
+        { "file": "青甘大环线/抖音精选/DSC_1500.JPG", "caption": "青海 · 傍晚的湖湾" },
+        { "file": "青甘大环线/抖音精选/DSC_1687.JPG", "caption": "敦煌 · 沙脊", "print": true },
+        { "file": "青甘大环线/抖音精选/DSC_1758.JPG", "caption": "张掖 · 雪山前的牌楼" },
+        { "file": "青甘大环线/抖音精选/DSC_1805.JPG", "caption": "张掖 · 雪山牧场", "print": true }
+      ]
+    },
+    {
+      "title": "西安",
+      "date": "2026.11.10",
+      "cloth": "#705147",
+      "photos": [
+        { "file": "西安/DSC_1877.JPG", "caption": "西安 · 钟楼入夜", "print": true },
+        { "file": "西安/DSC_1867.JPG", "caption": "西安 · 夕照城墙", "print": true },
+        { "file": "西安/DSC_1872.JPG", "caption": "日落后的城墙步道" }
+      ]
+    },
+    {
+      "title": "重庆",
+      "date": "2026.11.13",
+      "cloth": "#46505d",
+      "photos": []
+    }
+  ]
+}
