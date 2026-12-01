@@ -60,7 +60,6 @@ function shelf(room: Group, finish: MeshStandardMaterial) {
   const depth = 0.20;
   shelves.position.set(-0.018, 0.550, backWallZ + depth/2);
   room.add(shelves);
-  const bracket = surface("#8a7763", { roughness: 0.73 });
   const screw = surface("#857d70", { metalness: 0.72, roughness: 0.37 });
   roundedBox(shelves, finish, 0.99, 0.025, depth, 0.0035);
   roundedBox(shelves, finish, 0.988, 0.008, 0.009, 0.0032, 0, -0.009, depth/2 - 0.001);
@@ -75,8 +74,8 @@ function shelf(room: Group, finish: MeshStandardMaterial) {
   const corbel = new ExtrudeGeometry(outline, {depth:0.025, bevelThickness:0.0012, bevelSize:0.0012, bevelSegments:2, steps:1});
   corbel.rotateY(-Math.PI/2);
   for (const x of [-0.42,0.42]) {
-    solid(shelves,corbel,bracket,x+0.0125,-0.014,-depth/2+0.006);
-    roundedBox(shelves,bracket,0.043,0.157,0.012,0.003,x,-0.087,-depth/2+0.006);
+    solid(shelves,corbel,finish,x+0.0125,-0.014,-depth/2+0.006);
+    roundedBox(shelves,finish,0.043,0.157,0.012,0.003,x,-0.087,-depth/2+0.006);
     const head = solid(shelves,new CylinderGeometry(0.0032,0.0032,0.0016,16),screw,
       x,-0.155,-depth/2+0.0125);
     head.rotation.x=Math.PI/2;
@@ -159,12 +158,12 @@ function shelf(room: Group, finish: MeshStandardMaterial) {
   }
 }
 
-export function createRoom(grain: Texture, wood: MeshStandardMaterial, weave: Texture) {
+export function createRoom(grain: Texture, wood: MeshStandardMaterial, floorWood: MeshStandardMaterial, weave: Texture) {
   const room = new Group();
   room.name = "夜晚的房间";
   const plasterGrain = grain.clone();
   plasterGrain.repeat.set(26, 16);
-  const plaster = surface("#c9beb5", {
+  const plaster = surface("#e7d4bc", {
     roughness: 0.97, bumpMap: plasterGrain, bumpScale: 0.00035,
   });
   const wallY = floorTop + 1.55;
@@ -177,13 +176,9 @@ export function createRoom(grain: Texture, wood: MeshStandardMaterial, weave: Te
   right.name = "右墙";
   right.rotation.y = -Math.PI / 2;
   right.castShadow = false;
-  floorboards(room, wood);
-  const darkWood = wood.clone();
-  darkWood.color.set("#a18060");
-  shelf(room, darkWood);
-  const bedOak = wood.clone();
-  bedOak.color.set("#fff0d4");
-  room.add(bedroomBed(bedOak, weave, backWallZ, floorTop));
+  floorboards(room, floorWood);
+  shelf(room, wood);
+  room.add(bedroomBed(wood, weave, backWallZ, floorTop));
   const centreZ = backWallZ + deskDepth / 2;
   const topThickness = 0.030, legWidth = 0.046;
   const tabletop = roundedBox(room, wood, deskWidth, topThickness, deskDepth, 0.0055,
@@ -194,18 +189,19 @@ export function createRoom(grain: Texture, wood: MeshStandardMaterial, weave: Te
   for (const side of [-1, 1]) {
     const x = side * legX;
     for (const end of [-1, 1]) {
-      roundedBox(room, darkWood, legWidth, legHeight, legWidth, 0.003,
+      roundedBox(room, wood, legWidth, legHeight, legWidth, 0.003,
         x, floorTop + legHeight / 2, centreZ + end * legZ);
     }
-    roundedBox(room, darkWood, 0.022, 0.052, 2 * legZ - legWidth, 0.002,
+    roundedBox(room, wood, 0.022, 0.052, 2 * legZ - legWidth, 0.002,
       x, -topThickness - 0.026, centreZ);
-    roundedBox(room, darkWood, 2 * legX - legWidth, 0.052, 0.022, 0.002,
+    roundedBox(room, wood, 2 * legX - legWidth, 0.052, 0.022, 0.002,
       0, -topThickness - 0.026, centreZ + side * legZ);
   }
 
   // Low diffuse room fill; all direct illumination originates inside the desk lamp.
-  room.add(new HemisphereLight("#b4beca", "#80634d", 0.34));
-  return { room, tabletop };
+  const roomFill = new HemisphereLight("#b4beca", "#80634d", 0.34);
+  room.add(roomFill);
+  return { room, tabletop, roomFill };
 }
 export function memoryCard() {
   const card = new Group();

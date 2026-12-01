@@ -1,7 +1,7 @@
 import { RepeatWrapping, SRGBColorSpace, TextureLoader, type Texture } from "three";
 import { randomGenerator, surface, texture } from "./geometry";
 
-export async function deskWood() {
+export async function roomWood() {
   const loader = new TextureLoader();
   const [map, normalMap, roughnessMap] = await Promise.all([
     loader.loadAsync("/assets/wood-color.jpg"),
@@ -9,14 +9,30 @@ export async function deskWood() {
     loader.loadAsync("/assets/wood-roughness.jpg"),
   ]);
   map.colorSpace = SRGBColorSpace;
-  for (const tile of [map, normalMap, roughnessMap]) {
+  const furnitureMap = texture(1024, 1024, (ctx) => {
+    ctx.drawImage(map.image as CanvasImageSource, 0, 0, 1024, 1024);
+    const pixels = ctx.getImageData(0, 0, 1024, 1024);
+    // Keep the grain while shifting the original reddish wood to a honey finish.
+    const data = pixels.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const grain = (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2] - 100) * 0.5;
+      data[i] = 154 + grain;
+      data[i + 1] = 133 + grain;
+      data[i + 2] = 86 + grain;
+    }
+    ctx.putImageData(pixels, 0, 0);
+  });
+  for (const tile of [map, furnitureMap, normalMap, roughnessMap]) {
     tile.wrapS = tile.wrapT = RepeatWrapping;
     tile.repeat.set(1.6, 0.92);
     tile.anisotropy = 8;
   }
-  const wood = surface("#ead5bf", { map, normalMap, roughnessMap, roughness: 0.9 });
-  wood.normalScale.set(0.3, 0.3);
-  return wood;
+  const floor = surface("#ffffff", { map, normalMap, roughnessMap, roughness: 0.9 });
+  floor.normalScale.set(0.3, 0.3);
+  const furniture = floor.clone();
+  furniture.map = furnitureMap;
+  furniture.normalScale.set(0.16, 0.16);
+  return { furniture, floor };
 }
 
 function paperOrCloth(weave: boolean) {

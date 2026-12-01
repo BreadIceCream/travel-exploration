@@ -1,9 +1,10 @@
-class AtlasMap {
-  constructor(element, terrainCanvas, trailCanvas, pins) {
+export class AtlasMap {
+  constructor(element, terrainCanvas, trailCanvas, pins, route) {
     this.element = element;
     this.terrain = terrainCanvas;
     this.trail = trailCanvas;
     this.pins = pins;
+    this.route = route;
     this.motion = matchMedia("(prefers-reduced-motion: reduce)");
     this.arrived = -1;
     this.progress = 1;
@@ -31,7 +32,7 @@ class AtlasMap {
     this.mobile = matchMedia("(max-width: 760px)").matches;
     this.overview = this.element.dataset.mode === "overview";
     this.pins.forEach((pin, index) => {
-      const [x, y] = this.project(route[index].point);
+      const [x, y] = this.project(this.route[index].point);
       pin.style.left = `${x}px`;
       pin.style.top = `${y}px`;
     });
@@ -66,7 +67,7 @@ class AtlasMap {
   }
 
   segment(index) {
-    const points = [route[index - 1].point, ...route[index].bends, route[index].point];
+    const points = [this.route[index - 1].point, ...this.route[index].bends, this.route[index].point];
     const mapped = points.map((point) => this.project(point));
     const length = mapped.slice(1).reduce((total, [x, y], i) => {
       return total + Math.hypot(x - mapped[i][0], y - mapped[i][1]);
@@ -90,7 +91,7 @@ class AtlasMap {
       context.strokeStyle = "#e8be7d88";
       context.lineWidth = 1.2;
       context.setLineDash([2, 6]);
-      trace([[0.06, 0.76], [0.15, 0.72], [0.21, 0.66], [0.28, 0.65], route[0].point].map((point) => this.project(point)));
+      trace([[0.06, 0.76], [0.15, 0.72], [0.21, 0.66], [0.28, 0.65], this.route[0].point].map((point) => this.project(point)));
       context.stroke();
       context.setLineDash([]);
       return;
@@ -110,7 +111,7 @@ class AtlasMap {
     }
 
     context.shadowBlur = 0;
-    if (this.arrived + 1 < route.length && this.progress >= 0.87) {
+    if (this.arrived + 1 < this.route.length && this.progress >= 0.87) {
       const { mapped } = this.segment(this.arrived + 1);
       context.strokeStyle = "#e8be7d92";
       context.lineWidth = 1.2;

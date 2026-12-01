@@ -1,3 +1,7 @@
+import { AtlasMap } from "./atlas.js";
+import atlasConfig from "./legacy/atlas-config.json" with { type: "json" };
+
+const { route, photoConfig } = atlasConfig;
 const select = (id) => document.getElementById(id);
 const atlas = select("atlas");
 const scene = select("scene");
@@ -32,7 +36,7 @@ const pins = route.map((station, index) => {
   return pin;
 });
 
-const map = new AtlasMap(atlas, select("terrain"), select("trail"), pins);
+const map = new AtlasMap(atlas, select("terrain"), select("trail"), pins, route);
 
 function makePhoto(photo, disclose = false) {
   const frame = document.createElement("div");

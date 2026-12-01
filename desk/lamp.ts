@@ -1,8 +1,8 @@
 import {
-  CylinderGeometry, Group, LatheGeometry, MeshBasicMaterial, SphereGeometry, SpotLight,
+  CylinderGeometry, Group, LatheGeometry, SphereGeometry, SpotLight,
   TorusGeometry, Vector2, Vector3, type Material,
 } from "three";
-import { solid, surface, texture } from "./geometry";
+import { roundedBox, solid, surface, texture } from "./geometry";
 
 function lathe(group: Group, profile: readonly (readonly [number, number])[], material: Material) {
   return solid(group, new LatheGeometry(profile.map(([r, y]) => new Vector2(r, y)), 72), material);
@@ -40,6 +40,23 @@ export function createLamp(target: Vector3) {
   ], enamel);
   lathe(lamp, [[0, 0.024], [0.022, 0.024], [0.022, 0.034], [0.016, 0.039], [0, 0.039]], brass);
 
+  const power = new Group();
+  power.name = "台灯开关";
+  power.position.set(-0.034, 0.024, 0.040);
+  lamp.add(power);
+  roundedBox(power, brass, 0.019, 0.004, 0.024, 0.0014);
+  const rocker = roundedBox(power, surface("#34312a"), 0.014, 0.005, 0.019, 0.0015, 0, 0.003);
+  roundedBox(power, surface("#d9c7a6"), 0.006, 0.001, 0.0014, 0.00025, 0, 0.006, -0.004);
+
+  const dimmer = new Group();
+  dimmer.name = "台灯亮度旋钮";
+  dimmer.position.set(-0.008, 0.024, 0.047);
+  lamp.add(dimmer);
+  solid(dimmer, new CylinderGeometry(0.010, 0.011, 0.007, 32), brass, 0, 0.0035);
+  const mark = new Group();
+  dimmer.add(mark);
+  roundedBox(mark, enamel, 0.0014, 0.001, 0.005, 0.0003, 0, 0.0074, 0.005);
+
   const foot = new Vector3(0, 0.033, 0);
   const elbow = new Vector3(-0.025, 0.346, -0.009);
   const neck = new Vector3(0.158, 0.512, 0.060);
@@ -73,8 +90,8 @@ export function createLamp(target: Vector3) {
   const lip = solid(shade, new TorusGeometry(0.080, 0.0018, 12, 72), brass, 0, rim, 0);
   lip.rotation.x = Math.PI / 2;
 
-  const bulb = solid(shade, new SphereGeometry(0.016, 40, 22),
-    new MeshBasicMaterial({ color: "#ffdfa4", toneMapped: false }), 0, -0.004, 0);
+  const glass = surface("#c3b29f", { emissive: "#ffdfa4", emissiveIntensity: 1, roughness: 0.52 });
+  const bulb = solid(shade, new SphereGeometry(0.016, 40, 22), glass, 0, -0.004, 0);
   bulb.scale.y = 1.06;
   bulb.castShadow = false;
   // The emitter is fixed to the shade. Its outer rays pass through the clear aperture.
@@ -90,5 +107,16 @@ export function createLamp(target: Vector3) {
   beam.shadow.bias = -0.00005;
   beam.shadow.radius = 3;
   shade.add(beam, beam.target);
-  return { lamp, beam };
+  const fullIntensity = beam.intensity;
+  function updateControls(on: boolean, brightness: number) {
+    const output = on ? brightness : 0;
+    beam.intensity = fullIntensity * output;
+    inner.emissiveIntensity = 0.85 * output;
+    glass.emissiveIntensity = output;
+    rocker.rotation.x = on ? -0.17 : 0.17;
+    mark.rotation.y = -2.3 + 4.6 * brightness;
+    return output;
+  }
+
+  return { lamp, beam, power, dimmer, updateControls };
 }

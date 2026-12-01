@@ -47,6 +47,7 @@ export function addDeskReflection(room: Group, desk: Group, tabletop: Mesh, beam
     if (part instanceof Mesh && part.castShadow && part.material instanceof MeshStandardMaterial
         && !part.material.transparent) surfaces.push(part);
   });
+  const patches: { light: RectAreaLight; intensity: number }[] = [];
   RectAreaLightUniformsLib.init();
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < columns; col++) {
@@ -77,6 +78,10 @@ export function addDeskReflection(room: Group, desk: Group, tabletop: Mesh, beam
       patch.position.set(x + width / 2, bounds.max.y + 0.008, z + depth / 2);
       patch.rotation.x = Math.PI / 2;
       room.add(patch);
+      patches.push({ light: patch, intensity: peak });
     }
   }
+  return (output: number) => {
+    for (const { light, intensity } of patches) light.intensity = intensity * output;
+  };
 }

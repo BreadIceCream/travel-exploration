@@ -9,7 +9,7 @@
         { "file": "青甘大环线/抖音精选/DSC_1554.JPG", "caption": "青海 · 盐岸", "print": true },
         { "file": "青甘大环线/抖音精选/DSC_1462.JPG", "caption": "德令哈 · 山谷牧场", "print": true },
         { "file": "青甘大环线/抖音精选/DSC_1500.JPG", "caption": "青海 · 傍晚的湖湾" },
-        { "file": "青甘大环线/抖音精选/DSC_1687.JPG", "caption": "敦煌 · 沙脊", "print": true },
+        { "file": "青甘大环线/抖音精选/DSC_1687.JPG", "caption": "敦煌 · 沙脊", "print": true, "openingPage": "right" },
         { "file": "青甘大环线/抖音精选/DSC_1758.JPG", "caption": "张掖 · 雪山前的牌楼" },
         { "file": "青甘大环线/抖音精选/DSC_1805.JPG", "caption": "张掖 · 雪山牧场", "print": true }
       ]
@@ -21,7 +21,8 @@
       "photos": [
         { "file": "西安/DSC_1877.JPG", "caption": "西安 · 钟楼入夜", "print": true },
         { "file": "西安/DSC_1867.JPG", "caption": "西安 · 夕照城墙", "print": true },
-        { "file": "西安/DSC_1872.JPG", "caption": "日落后的城墙步道" }
+        { "file": "西安/DSC_1872.JPG", "caption": "日落后的城墙步道" },
+        { "file": "西安/DSC_1862.JPG", "caption": "西安 · 钟楼与街道", "openingPage": "right" }
       ]
     },
     {

@@ -11,7 +11,30 @@
   <body>
     <main id="desk" aria-label="坐在旅行书桌前">
       <p id="status" role="status">正在布置旅行书桌…</p>
+      <button id="power-focus" class="object-focus" type="button" aria-label="台灯开关" aria-pressed="true" hidden></button>
+      <div id="dimmer-focus" class="object-focus" role="slider" tabindex="0" aria-label="台灯亮度旋钮" aria-valuemax="100" hidden></div>
+      <button id="map-focus" class="object-focus" type="button" aria-label="拿起地图" hidden></button>
     </main>
+    <dialog id="photo-gallery" aria-labelledby="gallery-title">
+      <div class="gallery-shade" aria-hidden="true"></div>
+      <header class="gallery-header">
+        <h1 id="gallery-title" tabindex="-1" autofocus></h1>
+      </header>
+      <div class="gallery-stage">
+        <div class="gallery-image"><div class="gallery-print" hidden></div></div>
+        <p class="gallery-status" role="status"></p>
+        <button class="gallery-previous" type="button" aria-label="上一张">‹</button>
+        <button class="gallery-next" type="button" aria-label="下一张">›</button>
+      </div>
+      <footer class="gallery-footer">
+        <div class="gallery-thumbs" id="gallery-thumbs" role="group" aria-label="相册缩略图" hidden></div>
+        <div class="gallery-meta">
+          <span class="gallery-caption" aria-live="polite"></span>
+          <button class="gallery-toggle" type="button" aria-expanded="false" aria-controls="gallery-thumbs">缩略图</button>
+          <span class="gallery-count"></span>
+        </div>
+      </footer>
+    </dialog>
     <noscript>请启用 JavaScript 来查看旅行书桌。</noscript>
   </body>
 </html>

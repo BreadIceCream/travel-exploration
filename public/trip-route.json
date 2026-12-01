@@ -1,0 +1,57 @@
+{
+  "mapSize": [2800, 1966],
+  "places": {
+    "xining": { "name": "西宁", "point": [1230, 951], "labelOffset": [25, 43] },
+    "huangyuan": { "name": "湟源", "point": [1212, 947], "labelOffset": [7, -43], "small": true },
+    "chaka": { "name": "茶卡盐湖", "point": [1130, 939], "labelOffset": [-6, 42], "small": true },
+    "delingha": { "name": "德令哈", "point": [1074, 899], "labelOffset": [-3, -39] },
+    "golmud": { "name": "格尔木", "point": [973, 932], "labelOffset": [-2, 43] },
+    "dunhuang": { "name": "敦煌", "point": [993, 752], "labelOffset": [0, -37] },
+    "zhangye": { "name": "张掖", "point": [1192, 834], "labelOffset": [25, -40] },
+    "lanzhou": { "name": "兰州", "point": [1309, 988], "labelOffset": [36, -43] },
+    "xian": { "name": "西安", "point": [1500, 1079], "labelOffset": [60, -11] },
+    "chongqing": { "name": "重庆", "point": [1399, 1302], "labelOffset": [13, 47] },
+    "chengdu": { "name": "成都", "point": [1302, 1246], "labelOffset": [-25, 47] },
+    "huanglong": { "name": "川主寺 · 黄龙", "point": [1292, 1156], "labelOffset": [-47, -36], "small": true },
+    "siguniang": { "name": "四姑娘山", "point": [1255, 1227], "labelOffset": [-81, -14], "small": true },
+    "changsha": { "name": "长沙", "point": [1663, 1369], "labelOffset": [47, 36] }
+  },
+  "stages": [
+    {
+      "name": "青甘环线",
+      "color": "#8e372a",
+      "stops": [
+        { "place": "xining" },
+        { "place": "huangyuan" },
+        { "place": "chaka", "via": [[1178, 963]] },
+        { "place": "delingha" },
+        { "place": "golmud" },
+        { "place": "dunhuang", "via": [[991, 872], [958, 816]] },
+        { "place": "zhangye", "via": [[1037, 747], [1105, 785]] },
+        { "place": "lanzhou", "via": [[1262, 868], [1287, 914]] }
+      ]
+    },
+    {
+      "name": "西安、重庆",
+      "color": "#293f86",
+      "stops": [
+        { "place": "lanzhou" },
+        { "place": "xian", "via": [[1362, 1030], [1426, 1058]] },
+        { "place": "chongqing", "via": [[1489, 1139], [1460, 1192]] }
+      ]
+    },
+    {
+      "name": "成都与川西",
+      "color": "#135b4b",
+      "stops": [
+        { "place": "chongqing" },
+        { "place": "chengdu" },
+        { "place": "huanglong" },
+        { "place": "chengdu" },
+        { "place": "siguniang" },
+        { "place": "chengdu" },
+        { "place": "changsha", "planned": true, "via": [[1434, 1250], [1564, 1338]] }
+      ]
+    }
+  ]
+}
