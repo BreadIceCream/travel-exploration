@@ -1,4 +1,4 @@
-import { randomGenerator } from "./geometry";
+import { randomGenerator } from "../scene/geometry";
 
 type Point = [number, number];
 type Place = { name: string; point: Point; labelOffset?: Point; small?: boolean };

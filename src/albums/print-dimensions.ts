@@ -1,9 +1,4 @@
-// Metres. Keep the front edge as the common datum for the furniture and the seat.
-export const deskWidth = 1.05;
-export const deskDepth = 0.62;
-export const deskFrontZ = 0.495;
-export const backWallZ = deskFrontZ - deskDepth;
-export const rightWallX = deskWidth / 2;
+// Physical dimensions in metres, shared by the album pages and their photo previews.
 export const albumSize = { thickness: 0.032, height: 0.225, depth: 0.240 };
 export const albumPageInset = { width: 0.016, height: 0.010 };
 export const printMargin = 0.0035;

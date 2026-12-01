@@ -1,7 +1,7 @@
 import { MathUtils, Quaternion, Vector3, type Group, type PerspectiveCamera } from "three";
-import { backWallZ, deskFrontZ } from "./dimensions";
-import type { turnAlbumPages } from "./album-turn";
-import type { GalleryAlbum } from "./photo-gallery";
+import { backWallZ, deskFrontZ } from "../scene/dimensions";
+import type { turnAlbumPages } from "../albums/album-turn";
+import type { GalleryAlbum } from "../albums/photo-gallery";
 
 const seatedEye = new Vector3(-0.045, 0.515, deskFrontZ + 0.480);
 const seatedGaze = new Vector3(-0.095, 0.124, backWallZ + 0.100);

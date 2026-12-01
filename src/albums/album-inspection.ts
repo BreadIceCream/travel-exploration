@@ -1,8 +1,8 @@
 import { Matrix4, Quaternion, Vector3 } from "three";
 import type { standingAlbum } from "./albums";
-import { backWallZ } from "./dimensions";
-import type { contactShadow } from "./geometry";
-import { ease, objectPose, type Inspection } from "./inspection";
+import { backWallZ } from "../scene/dimensions";
+import type { contactShadow } from "../scene/geometry";
+import { ease, objectPose, type Inspection } from "../interaction/inspection";
 
 const flat = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(
   new Vector3(0, 1, 0), new Vector3(0, 0, -1), new Vector3(-1, 0, 0),

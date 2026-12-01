@@ -1,5 +1,5 @@
 import { Euler, Matrix4, Quaternion, Vector3, type Group } from "three";
-import { deskFrontZ } from "./dimensions";
+import { deskFrontZ } from "../scene/dimensions";
 import { ease, objectPose, type Inspection } from "./inspection";
 
 export function inspectPrint(print: Group, underAnotherPrint: boolean): Inspection {

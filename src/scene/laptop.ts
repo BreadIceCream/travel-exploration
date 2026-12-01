@@ -2,7 +2,7 @@ import {
   CircleGeometry, CylinderGeometry, ExtrudeGeometry, Group, InstancedMesh, MeshBasicMaterial, Object3D, PlaneGeometry, Shape,
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { drawPhoto } from "./albums";
+import { drawPhoto } from "./images";
 import { horizontal, roundedBox, solid, surface, texture } from "./geometry";
 
 function screenTexture(art: HTMLImageElement | null) {

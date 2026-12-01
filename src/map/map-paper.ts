@@ -1,7 +1,7 @@
 import { Euler, Group, MathUtils, PlaneGeometry, Quaternion, ShaderChunk, Vector3 } from "three";
-import { deskFrontZ } from "./dimensions";
-import { horizontal, surface, texture, type contactShadow } from "./geometry";
-import { ease, objectPose, type Inspection } from "./inspection";
+import { deskFrontZ } from "../scene/dimensions";
+import { horizontal, surface, texture, type contactShadow } from "../scene/geometry";
+import { ease, objectPose, type Inspection } from "../interaction/inspection";
 import { drawItinerary, type MapItinerary } from "./map-itinerary";
 
 function sharpenMapInk(ctx: CanvasRenderingContext2D, width: number, height: number) {

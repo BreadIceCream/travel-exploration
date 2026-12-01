@@ -4,7 +4,7 @@ import { extname, isAbsolute, relative, resolve, sep } from "node:path";
 import { pipeline } from "node:stream/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { defineConfig, type Plugin } from "vite";
-import config from "./albums.json" with { type: "json" };
+import config from "./config/albums.json" with { type: "json" };
 
 const mimeTypes = new Map([
   [".jpg", "image/jpeg"],

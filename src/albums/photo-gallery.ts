@@ -1,5 +1,6 @@
-import { loadImage, type Photo } from "./albums";
-import { albumPrintSize, printMargin, printPaper } from "./dimensions";
+import { loadImage } from "../scene/images";
+import type { Photo } from "./albums";
+import { albumPrintSize, printMargin, printPaper } from "./print-dimensions";
 
 type GalleryPhoto = Photo & { spread: number };
 export type GalleryAlbum = { title: string; photos: GalleryPhoto[] };

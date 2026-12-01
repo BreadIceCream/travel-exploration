@@ -1,6 +1,6 @@
 import { MathUtils, Raycaster, Vector2, Vector3, type Group, type Object3D, type PerspectiveCamera } from "three";
 import type { Inspection } from "./inspection";
-import { albumPhotoAt, findAlbumPhoto, type AlbumPhoto } from "./album-photo";
+import { albumPhotoAt, findAlbumPhoto, type AlbumPhoto } from "../albums/album-photo";
 
 export const initialBrightness = 50;
 const minimumBrightness = 6;

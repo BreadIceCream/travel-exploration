@@ -1,5 +1,5 @@
 import { AtlasMap } from "./atlas.js";
-import atlasConfig from "./legacy/atlas-config.json" with { type: "json" };
+import atlasConfig from "./atlas-config.json" with { type: "json" };
 
 const { route, photoConfig } = atlasConfig;
 const select = (id) => document.getElementById(id);

@@ -1,7 +1,7 @@
 import { Matrix4, MathUtils, Quaternion, Vector3, type Group, type Object3D, type PerspectiveCamera } from "three";
-import { ease, objectPose, type Inspection } from "./inspection";
+import { ease, objectPose, type Inspection } from "../interaction/inspection";
 import type { Photo } from "./albums";
-import { printThickness } from "./dimensions";
+import { printThickness } from "./print-dimensions";
 
 export type AlbumPhoto = { object: Group; caption: string; url: string; width: number; height: number };
 const photos = new WeakMap<Object3D, AlbumPhoto>();
