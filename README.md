@@ -17,7 +17,7 @@ npm run dev
 
 ## GitHub Pages
 
-在 `PATH` 中可用 `jpegtran` 时，运行 `npm run build:pages` 生成 `dist-pages/`。该目录包含可直接发布的静态网站、相册清单和去除 EXIF 等元数据的 JPEG。构建会无损修正照片方向。发布仓库只需提交这份静态产物，项目源码和原件由私有仓库管理。
+GitHub Actions 从 `main` 下载 Git LFS 照片，再运行 `npm run build:pages` 发布网站。也可在本地执行同一条命令，生成包含静态网站、相册清单和原始 JPEG 的 `dist-pages/`。照片按原样发布，保留内嵌元数据。
 
 ## 项目结构
 
