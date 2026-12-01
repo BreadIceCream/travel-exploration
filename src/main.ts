@@ -52,9 +52,10 @@ const printSlots = [
 ];
 
 const albumSlots = [
-  { x: -0.280, z: 0.142, yaw: -0.56 },
-  { x: -0.156, z: 0.136, yaw: -0.43 },
-  { x: -0.058, z: 0.138, yaw: -0.25 },
+  { x: -0.280, z: 0.127, yaw: -0.53 },
+  { x: -0.200, z: 0.119, yaw: -0.44 },
+  { x: -0.118, z: 0.120, yaw: -0.35 },
+  { x: -0.036, z: 0.126, yaw: -0.21 },
 ];
 
 async function fetchAlbums(): Promise<Album[]> {

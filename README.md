@@ -4,9 +4,11 @@
 
 ## 本地预览
 
-在项目目录运行以下命令，再用 Chrome 或 Edge 打开终端给出的地址。
+相册照片使用 Git LFS 存储。克隆后在项目目录运行以下命令，再用 Chrome 或 Edge 打开终端给出的地址。
 
 ```powershell
+git lfs install --local
+git lfs pull
 npm ci
 npm run dev
 ```
@@ -23,6 +25,7 @@ npm run dev
 | [src/albums/](src/albums/) | 相册建模、翻页、相纸和原片浏览 |
 | [src/map/](src/map/) | 纸质地图、手绘路线和地图阅读视角 |
 | [config/albums.json](config/albums.json) | 由 Vite 读取的相册配置和原片路径 |
+| [photos/](photos/) | Git LFS 存储的相册照片 |
 | [public/](public/) | 浏览器读取的底图、木材纹理和行程配置 |
 | [legacy/](legacy/) | 初版示意地图的源码、样式和配置 |
 
@@ -38,8 +41,8 @@ npm run dev
 
 桌面为 105 × 62 厘米，右后角贴合两面暖米色墙。地图等比放入 A3 横幅，散片为 3.5 × 5 英寸，右前方三张相纸错位叠放。坐姿眼点在桌沿前方 48 厘米、高于桌面 51.5 厘米，视线微微向下。桌旁的双人床垫为 180 × 200 厘米，两只枕头各约 54 × 33 厘米。
 
-- [config/albums.json](config/albums.json) 管理相册标题、封布颜色、照片说明和顺序。`photoRoot` 填照片目录的绝对路径，`file` 填相对该目录的路径。场景使用前 3 段旅程的书脊，按配置顺序冲印前 6 张标为 `"print": true` 的照片。每本相册用本段旅程的第 1 张照片作封面，空相册保留地名卡。电脑播放器使用第 1 张冲印照片。
-- 青甘环线连续归入一本，西安和重庆各有一本独立相册。照片文件补入重庆相册后，可按同样方式选作冲印照片。
+- [config/albums.json](config/albums.json) 管理相册标题、封布颜色、照片说明和顺序。`photoRoot` 默认指向仓库内的 `photos/`，也可填写绝对路径。`file` 填相对照片目录的路径。场景摆放前 4 本相册，按配置顺序冲印前 6 张标为 `"print": true` 的照片。每本相册用该册第 1 张照片作封面，空相册保留地名卡。电脑播放器使用第 1 张冲印照片。
+- 选片来自 `Like` 目录，按拍摄编号编入青甘环线、西安、重庆、成都与川西四本。黄龙、成都和四姑娘山收录在成都与川西册。同一编号优先选修图版本。
 - 照片的 `openingPage` 可设为 `"left"` 或 `"right"`，指定首个跨页的左页或右页。每页固定一张照片，横幅和竖幅都按原比例装裱。其余照片按配置顺序填入内页。
 - [vite.config.ts](vite.config.ts) 将配置中指定的照片提供给本机浏览器。在本地文件缺失时，该处相片显示占位。
 
@@ -57,7 +60,7 @@ npm run dev
 - 中国地图保留完整图幅和原审图号 GS(2021)5448号，印刷材质调低白底亮度并加强地图色彩的对比。 [外交部中国地图](https://www.mfa.gov.cn/ziliao_674904/zgdt/202607/t20260722_11989560.shtml)
 - 木桌使用 CC0 木材纹理。 [ambientCG Wood 049](https://ambientcg.com/view?id=Wood049)
 - 机身与镜头由代码建模，尺寸和外观参考尼康产品资料。 [Nikon Z50 机身部件](https://onlinemanual.nikonimglib.com/z50/en/02_getting_to_know_the_camera_01.html) · [50–250 mm 镜头手册](https://onlinemanual.nikonimglib.com/z50/en/90_technical_notes_13.html)
-- 13 英寸 MacBook Air（M4）宽 30.41 厘米、深 21.50 厘米、闭合厚度 1.13 厘米。三本相册的封面统一为 24 × 22.5 厘米，闭合厚度 3.2 厘米。 [Apple 技术规格](https://support.apple.com/zh-cn/122209)
+- 13 英寸 MacBook Air（M4）宽 30.41 厘米、深 21.50 厘米、闭合厚度 1.13 厘米。相册的封面统一为 24 × 22.5 厘米，闭合厚度 3.2 厘米。 [Apple 技术规格](https://support.apple.com/zh-cn/122209)
 - 书架上的兴趣读物包括 Micheal Lanham 的《AI Agents in Action》、周志华的《机器学习》及张阿斯顿、李沐等合著的《动手学深度学习》。 [Manning](https://www.manning.com/books/ai-agents-in-action) · [清华大学出版社](https://www.tup.tsinghua.edu.cn/bookscenter/book_06402703.html) · [《动手学深度学习》官网](https://zh.d2l.ai/)
 - 灯罩内的光源按距离平方反比衰减。载入时对实际桌面采样，将光束角度、遮挡和材质颜色换算为一阶漫反射，以朝上的矩形面光源近似返回房间的光。
 - 壁架的曲线托臂、相册的亚麻封面和照片窗分别参考 [宜家 BERGSHULT / RAMSHULT](https://www.ikea.com/de/en/p/bergshult-ramshult-wall-shelf-white-s79290596/) 和 [Semikolon Finestra](https://www.semikolon.us/products/photo-album-finestra-medium)。

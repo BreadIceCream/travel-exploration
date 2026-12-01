@@ -3,6 +3,7 @@ import { realpath, stat } from "node:fs/promises";
 import { extname, isAbsolute, relative, resolve, sep } from "node:path";
 import { pipeline } from "node:stream/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import config from "./config/albums.json" with { type: "json" };
 
@@ -14,6 +15,7 @@ const mimeTypes = new Map([
 ]);
 
 function localAlbumPhotos(): Plugin {
+  const photoRoot = resolve(fileURLToPath(new URL(".", import.meta.url)), config.photoRoot);
   const albums = config.albums.map(({ photos, ...album }, albumIndex) => ({
     ...album,
     photos: photos.map(({ file: _file, ...photo }, photoIndex) => ({
@@ -27,7 +29,7 @@ function localAlbumPhotos(): Plugin {
 
   async function sendPhoto(file: string, req: IncomingMessage, res: ServerResponse) {
     try {
-      const root = await realpath(config.photoRoot);
+      const root = await realpath(photoRoot);
       const path = await realpath(resolve(root, file));
       const fromRoot = relative(root, path);
       const type = mimeTypes.get(extname(path).toLowerCase());
@@ -84,7 +86,7 @@ export default defineConfig({
   plugins: [localAlbumPhotos()],
   server: {
     host: "127.0.0.1",
-    fs: { deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/.npmrc", "**/albums.json"] },
+    fs: { deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/.npmrc", "**/albums.json", "**/photos/**"] },
   },
   preview: { host: "127.0.0.1" },
   build: {

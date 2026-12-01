@@ -1,35 +1,97 @@
 {
-  "photoRoot": "D:/Bread/Photos/2611旅行",
+  "photoRoot": "photos",
   "albums": [
     {
       "title": "青甘环线",
       "date": "2026.11.01–09",
       "cloth": "#485345",
       "photos": [
-        { "file": "青甘大环线/抖音精选/DSC_1554.JPG", "caption": "青海 · 盐岸", "print": true },
-        { "file": "青甘大环线/抖音精选/DSC_1462.JPG", "caption": "德令哈 · 山谷牧场", "print": true },
-        { "file": "青甘大环线/抖音精选/DSC_1500.JPG", "caption": "青海 · 傍晚的湖湾" },
-        { "file": "青甘大环线/抖音精选/DSC_1687.JPG", "caption": "敦煌 · 沙脊", "print": true, "openingPage": "right" },
-        { "file": "青甘大环线/抖音精选/DSC_1758.JPG", "caption": "张掖 · 雪山前的牌楼" },
-        { "file": "青甘大环线/抖音精选/DSC_1805.JPG", "caption": "张掖 · 雪山牧场", "print": true }
+        { "file": "DSC_1371.JPG", "caption": "青甘 · 眺望远山" },
+        { "file": "DSC_1378.JPG", "caption": "青甘 · 逆光山坡" },
+        { "file": "DSC_1389.JPG", "caption": "青甘 · 暮色下的远山" },
+        { "file": "DSC_1446.JPG", "caption": "德令哈 · 云下山谷" },
+        { "file": "DSC_1447.JPG", "caption": "德令哈 · 层叠山坡" },
+        { "file": "DSC_1462.JPG", "caption": "德令哈 · 山谷牧场" },
+        { "file": "DSC_1468.JPG", "caption": "德令哈 · 坡上的一棵树" },
+        { "file": "DSC_1470.JPG", "caption": "德令哈 · 车窗外的雪山" },
+        { "file": "DSC_1475.JPG", "caption": "德令哈 · 经幡与雪山" },
+        { "file": "DSC_1480.JPG", "caption": "德令哈 · 雪谷里的河道" },
+        { "file": "DSC_1494_修订版.jpg", "caption": "德令哈 · 蜿蜒山径" },
+        { "file": "DSC_1501.JPG", "caption": "德令哈 · 湖畔芦苇" },
+        { "file": "DSC_1503_原色裁剪.jpg", "caption": "德令哈 · 云下的湖岸" },
+        { "file": "DSC_1505.JPG", "caption": "德令哈 · 岸边的秋草" },
+        { "file": "DSC_1547_盐湖与摩天轮.jpg", "caption": "青海 · 盐湖与摩天轮", "print": true },
+        { "file": "DSC_1561.JPG", "caption": "青海 · 彩色盐池" },
+        { "file": "DSC_1564.JPG", "caption": "青海 · 盐池与远山" },
+        { "file": "DSC_1577.JPG", "caption": "青海 · 湖面与山影" },
+        { "file": "DSC_1585.JPG", "caption": "青海 · 静水倒影" },
+        { "file": "DSC_1633.JPG", "caption": "黑独山 · 沙地与山脊" },
+        { "file": "DSC_1652.JPG", "caption": "黑独山 · 通往山脚的小路" },
+        { "file": "DSC_1659.JPG", "caption": "黑独山 · 黑色群峰" },
+        { "file": "DSC_1681_修订版.jpg", "caption": "敦煌 · 沙丘间的月牙泉" },
+        { "file": "DSC_1687.JPG", "caption": "敦煌 · 沙脊", "print": true },
+        { "file": "DSC_1688.JPG", "caption": "敦煌 · 沙丘下的车" },
+        { "file": "DSC_1691.JPG", "caption": "敦煌 · 俯瞰月牙泉" },
+        { "file": "DSC_1737_修订版.jpg", "caption": "张掖 · 峡谷栈道" },
+        { "file": "DSC_1758.JPG", "caption": "张掖 · 雪山前的牌楼" },
+        { "file": "DSC_1775_山径与云带.jpg", "caption": "张掖 · 山径与云带" },
+        { "file": "DSC_1778.JPG", "caption": "张掖 · 枝头后的雪山" },
+        { "file": "DSC_1813.JPG", "caption": "张掖 · 日光照着雪径" },
+        { "file": "DSC_1836.JPG", "caption": "兰州 · 树影下的长廊" }
       ]
     },
     {
       "title": "西安",
-      "date": "2026.11.10",
+      "date": "2026.11.10–12",
       "cloth": "#705147",
       "photos": [
-        { "file": "西安/DSC_1877.JPG", "caption": "西安 · 钟楼入夜", "print": true },
-        { "file": "西安/DSC_1867.JPG", "caption": "西安 · 夕照城墙", "print": true },
-        { "file": "西安/DSC_1872.JPG", "caption": "日落后的城墙步道" },
-        { "file": "西安/DSC_1862.JPG", "caption": "西安 · 钟楼与街道", "openingPage": "right" }
+        { "file": "DSC_1862.JPG", "caption": "西安 · 钟楼与街道", "print": true },
+        { "file": "DSC_1866.JPG", "caption": "西安 · 城墙上的巡游" },
+        { "file": "DSC_1891.JPG", "caption": "西安 · 兵马俑" },
+        { "file": "DSC_1909.JPG", "caption": "西安 · 鸽群" },
+        { "file": "DSC_1919.JPG", "caption": "西安 · 秋色与古塔" }
       ]
     },
     {
       "title": "重庆",
-      "date": "2026.11.13",
+      "date": "2026.11.13–15",
       "cloth": "#46505d",
-      "photos": []
+      "photos": [
+        { "file": "DSC_1932.JPG", "caption": "重庆 · 高架上的列车" },
+        { "file": "DSC_1979.JPG", "caption": "重庆 · 桥塔与天际线" },
+        { "file": "DSC_1980.JPG", "caption": "重庆 · 从屋檐下看桥" },
+        { "file": "DSC_2027.JPG", "caption": "重庆 · 楼宇之间" },
+        { "file": "DSC_2032.JPG", "caption": "重庆 · 江面斜阳" },
+        { "file": "DSC_2060.JPG", "caption": "重庆 · 洪崖洞夜景" },
+        { "file": "DSC_2065.JPG", "caption": "重庆 · 画桌外的江景" },
+        { "file": "DSC_2068_江边写生.jpg", "caption": "重庆 · 江边写生", "print": true }
+      ]
+    },
+    {
+      "title": "成都与川西",
+      "date": "2026.11.17–22",
+      "cloth": "#765c37",
+      "photos": [
+        { "file": "DSC_2161.JPG", "caption": "黄龙 · 雪山与彩池" },
+        { "file": "DSC_2185_彩池裁剪.jpg", "caption": "黄龙 · 层叠彩池", "print": true },
+        { "file": "DSC_2191.JPG", "caption": "黄龙 · 林下的彩池" },
+        { "file": "DSC_2196.JPG", "caption": "成都 · 光影里的侧影" },
+        { "file": "DSC_2198.JPG", "caption": "成都 · 楼外的熊猫" },
+        { "file": "DSC_2241.JPG", "caption": "四姑娘山 · 晴空下的雪峰" },
+        { "file": "DSC_2242_雪山下的小屋.jpg", "caption": "四姑娘山 · 雪山下的小屋" },
+        { "file": "DSC_2247.JPG", "caption": "四姑娘山 · 谷地与群峰" },
+        { "file": "DSC_2259_雪峰与白塔.jpg", "caption": "四姑娘山 · 雪峰与白塔" },
+        { "file": "DSC_2279_雪峰倒影.jpg", "caption": "四姑娘山 · 雪峰倒影", "print": true },
+        { "file": "DSC_2291.JPG", "caption": "四姑娘山 · 溪石与雪峰" },
+        { "file": "DSC_2315_湖中树影.jpg", "caption": "四姑娘山 · 湖中树影" },
+        { "file": "DSC_2325.JPG", "caption": "四姑娘山 · 峭立的雪峰" },
+        { "file": "DSC_2354_修订版.jpg", "caption": "四姑娘山 · 老树与雪峰" },
+        { "file": "DSC_2368.JPG", "caption": "四姑娘山 · 溪流与松林" },
+        { "file": "DSC_2387_修订版.jpg", "caption": "四姑娘山 · 山间草甸" },
+        { "file": "DSC_2392.JPG", "caption": "四姑娘山 · 雪壁近景" },
+        { "file": "DSC_2395.JPG", "caption": "四姑娘山 · 木栏边的小径" },
+        { "file": "DSC_2404_雪峰与山谷.jpg", "caption": "四姑娘山 · 雪峰与山谷" }
+      ]
     }
   ]
 }
