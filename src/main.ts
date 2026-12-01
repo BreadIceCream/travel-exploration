@@ -59,7 +59,7 @@ const albumSlots = [
 ];
 
 async function fetchAlbums(): Promise<Album[]> {
-  const response = await fetch("/trip-albums.json");
+  const response = await fetch(`${import.meta.env.BASE_URL}trip-albums.json`);
   if (!response.ok) throw new Error(`无法读取相册配置（${response.status}）`);
   return response.json();
 }
@@ -137,7 +137,7 @@ async function buildDesk(
 async function start() {
   const [albums, map, itinerary] = await Promise.all([
     fetchAlbums(),
-    loadImage("/assets/china-map.webp"),
+    loadImage(`${import.meta.env.BASE_URL}assets/china-map.webp`),
     loadItinerary().catch(error => { console.warn("无法在地图上绘制行程", error); }),
   ]);
   if (!map) throw new Error("无法载入中国地图");

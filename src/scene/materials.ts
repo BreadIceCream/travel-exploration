@@ -4,9 +4,9 @@ import { randomGenerator, surface, texture } from "./geometry";
 export async function roomWood() {
   const loader = new TextureLoader();
   const [map, normalMap, roughnessMap] = await Promise.all([
-    loader.loadAsync("/assets/wood-color.jpg"),
-    loader.loadAsync("/assets/wood-normal.jpg"),
-    loader.loadAsync("/assets/wood-roughness.jpg"),
+    loader.loadAsync(`${import.meta.env.BASE_URL}assets/wood-color.jpg`),
+    loader.loadAsync(`${import.meta.env.BASE_URL}assets/wood-normal.jpg`),
+    loader.loadAsync(`${import.meta.env.BASE_URL}assets/wood-roughness.jpg`),
   ]);
   map.colorSpace = SRGBColorSpace;
   const furnitureMap = texture(1024, 1024, (ctx) => {

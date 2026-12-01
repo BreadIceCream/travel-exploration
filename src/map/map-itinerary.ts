@@ -13,7 +13,7 @@ function isPoint(value: unknown): value is Point {
 }
 
 export async function loadItinerary(): Promise<MapItinerary> {
-  const response = await fetch("/trip-route.json");
+  const response = await fetch(`${import.meta.env.BASE_URL}trip-route.json`);
   if (!response.ok) throw new Error(`trip-route.json 无法读取（${response.status}）`);
   const itinerary: Partial<MapItinerary> | null = await response.json();
   if (!itinerary || !isPoint(itinerary.mapSize) || itinerary.mapSize.some(value => value <= 0)
